@@ -1,0 +1,98 @@
+{
+  "engine": "pg-halfvec",
+  "params": {
+    "ef_search": "40"
+  },
+  "load": {
+    "n": 74,
+    "qps": 7.4,
+    "mean_ms": 1897.61,
+    "p50_ms": 1567.85,
+    "p95_ms": 3283.68,
+    "p99_ms": 3912.58,
+    "p99_ms_exact": 3912.583000999998,
+    "conc": 16,
+    "errors": 16,
+    "error_sample": [
+      "client ready after the measurement window started",
+      "client ready after the measurement window started",
+      "client ready after the measurement window started"
+    ],
+    "littles_L": 14.04,
+    "server_cores": null,
+    "throttled_pct": null
+  },
+  "writes": {
+    "inserted": 149,
+    "customers_erased": 11,
+    "rows_erased": 42,
+    "target_inserts": 500,
+    "target_erasures": 40,
+    "insert_lag": {
+      "p50_s": 24.765,
+      "p99_s": 26.215,
+      "max_s": 26.245,
+      "p99_s_exact": 26.215410400000003
+    },
+    "erasure_lag": {
+      "p50_s": 24.907,
+      "p99_s": 26.132,
+      "max_s": 26.157,
+      "p99_s_exact": 26.1323733
+    }
+  },
+  "ghost_hits": 0,
+  "recall_after_churn": 0.9544,
+  "recall_after_churn_exact": 0.9544000000000001,
+  "stats_before": {
+    "table_mb": 380.8,
+    "index_mb": 185.6,
+    "live_rows": 95000,
+    "dead_rows": 0,
+    "mem_mb": 975.6
+  },
+  "stats_after": {
+    "table_mb": 381.4,
+    "index_mb": 185.8,
+    "live_rows": 95107,
+    "dead_rows": 42,
+    "mem_mb": 976.1
+  },
+  "timeline_p99": [
+    {
+      "t_s": 0.0,
+      "n": 18,
+      "qps": 3.6,
+      "mean_ms": 2744.16,
+      "p50_ms": 2933.94,
+      "p95_ms": 3229.03,
+      "p99_ms": 3236.68
+    },
+    {
+      "t_s": 5.0,
+      "n": 56,
+      "qps": 11.2,
+      "mean_ms": 1625.5,
+      "p50_ms": 1341.88,
+      "p95_ms": 3379.41,
+      "p99_ms": 3992.71
+    }
+  ],
+  "build": {},
+  "maintenance": {
+    "maintenance": "VACUUM",
+    "maintenance_s": 12.45
+  },
+  "stats_after_maintenance": {
+    "table_mb": 381.4,
+    "index_mb": 185.8,
+    "live_rows": 95107,
+    "dead_rows": 0,
+    "mem_mb": 977.0
+  },
+  "recall_after_maintenance": 0.9539,
+  "restore": {
+    "maintenance": "VACUUM",
+    "maintenance_s": 4.05
+  }
+}
