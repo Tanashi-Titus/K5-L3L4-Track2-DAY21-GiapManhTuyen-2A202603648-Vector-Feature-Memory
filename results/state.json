@@ -28,5 +28,26 @@
       "mem_mb": 626.0
     },
     "ts": "2026-12-08 14:29:27"
+  },
+  "faiss": {
+    "engine": "faiss-ivfpq",
+    "build": {
+      "nlist": "300",
+      "m": "96",
+      "nbits": "8"
+    },
+    "metrics": {
+      "load_s": 0.0,
+      "build_s": 93.1,
+      "plan_uses_index": true,
+      "index_mb": 10.3,
+      "refine_mb": 278.3,
+      "file_mb": 289.4,
+      "live_rows": 95000,
+      "dead_rows": 0,
+      "code_bytes": 96,
+      "mem_mb": null
+    },
+    "ts": "2026-12-08 14:34:24"
   }
 }
