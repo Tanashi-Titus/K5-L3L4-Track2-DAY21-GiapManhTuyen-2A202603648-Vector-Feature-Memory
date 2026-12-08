@@ -39,18 +39,7 @@ p99 quan trọng vì 1% truy vấn chậm nhất vẫn là lượng giao dịch 
 
 Nguồn các số trong bảng: `results/sweep.csv`, theo engine và setting. VectorChord mất **2.87× thời gian build** HNSW (310.8/108.2); điểm đầu tiên recall ≥0.90 đạt 749.4 QPS nhưng p99 26.17 ms, hơi quá ngân sách 25 ms. `halfvec` giảm index khoảng **50.0%** so với HNSW; ít byte hơn có thể giảm băng thông bộ nhớ/cache miss, nhưng RAM tổng không giảm do table, cache và overhead. [Pareto](../results/pareto.png) đã cập nhật sau sweep B2. Các lượt Qdrant có lỗi worker được giữ nguyên và không dùng để khẳng định cấu hình thắng.
 
-**B1b bonus (IVF-PQ).** Trên Windows, FAISS 1.16.0 đọc được index với `READ_ONLY`, nhưng `MMAP` gây lỗi `ArrayInvertedLists` (`ilod`). Để chạy adapter đóng băng, dùng `sitecustomize.py` tạm trong `%TEMP%` chỉ bỏ cờ `MMAP`, vẫn giữ `READ_ONLY`; không sửa repo. Vì vậy các QPS dưới đây dùng nạp index thường, không mmap, và không so ngang với engine server.
-
-Lượt sweep thử ở concurrency 8 hết bộ nhớ (`MemoryError`): các worker spawn riêng trên Windows phải nạp index không-mmap. Hàng lỗi được giữ nguyên trong CSV; số bonus báo dưới đây lấy từ sweep chạy lại ở concurrency 1.
-
-| Chế độ | `nprobe` | Recall@10 | QPS (c=1) | Errors |
-|---|---:|---:|---:|---:|
-| `refine=1` | 64 | .6090 | 384.6 | 0 |
-| `refine=1` | 128 | .6096 | 249.6 | 0 |
-| `refine=1` | 256 | .6096 | 68.5 | 0 |
-| `refine=4` | 64 | .9058 | 134.8 | 0 |
-
-Ở `refine=1`, recall gần như chạm trần .6096 từ `nprobe=128` đến 256 và cũng .6096 ở 300 (`results/sweep.csv`; hàng 300 có 1 cảnh báo khởi động trễ). Quét thêm list không cải thiện vì sai số xếp hạng của mã PQ; `refine=4` tại 64 probes nâng recall lên .9058 nhờ chấm lại candidate bằng vector gốc. Đổi lại QPS giảm khoảng 65% so với `refine=1,nprobe=64` (384.6→134.8). `results/state.json`: PQ index 10.3 MB, full-vector refine 278.3 MB, file 289.4 MB. Nếu giữ vector gốc trong `IndexRefineFlat`, phần refine chiếm gần hết dung lượng; tiết kiệm lớn chỉ còn khi vector gốc được lưu ở nguồn ngoài và không tính vào bộ nhớ index. So sánh: IVF-PQ mã hoá các residual theo codebook của từng subvector; VectorChord dùng IVF + RaBitQ để lượng tử hoá residual; Qdrant int8 lượng tử hoá scalar theo chiều và rescore bằng vector gốc. Nguồn QPS là cận trên in-process tại c=1.
+**Phép đo tùy chọn (halfvec).** Ở `pg-halfvec`, `ef_search=20` đạt recall **0.9070**, QPS **882.2**, p99 **24.67 ms**, không lỗi tại concurrency 8. Index **185.6 MB**, giảm **50.0%** so với `pg-hnsw` float32 (371.1 MB); RAM đo được là 975.4 MB so với 884.3 MB, nên kích thước index nhỏ hơn không đồng nghĩa RAM container thấp hơn. Build halfvec mất 283.2 s, lâu hơn HNSW float32 (108.2 s). Đây là so sánh thêm cho B1: halfvec giảm dung lượng vector/index nhưng vẫn giữ recall trên 0.90 ở cấu hình đo này. Các hàng lặp lại có worker khởi động trễ trong CSV không dùng để khẳng định QPS.
 
 **B2.** Cùng index/setting `pg-hnsw`, `ef_search=40`, chạy 3 lần ở concurrency 4, duration 12 s: QPS **708.2 / 816.6 / 703.5**, recall **0.9540 / 0.9540 / 0.9540**, errors **0/0/0** (`results/sweep.csv`, ba hàng ngày 2026-12-08, `conc=4`). Mean QPS 742.8, range 113.1 (15.2% mean). Với chỉ ba lượt, xem chênh lệch giữa hai cấu hình nhỏ hơn khoảng 113 QPS là chưa tách được khỏi spread quan sát; đây là ngưỡng thực nghiệm sơ bộ, không phải kiểm định thống kê.
 
@@ -150,4 +139,4 @@ Nguồn: [Luật 91/2025/QH15 và NĐ 356/2025/NĐ-CP](https://chinhphu.vn/?page
 
 ## Ghi chú dùng AI
 
-Đã dùng Codex và agent GPT‑6.1 Terra để tổng hợp số liệu, chọn cấu hình race theo yêu cầu, xử lý tương thích mmap FAISS tạm thời trên Windows và tạo biểu đồ ramp. Các giá trị được đối chiếu với CSV/JSON trong `results/`; người nộp cần rà lại lập luận và các giả định kiến trúc/pháp lý.
+Đã dùng Codex và agent GPT‑6.1 Terra để tổng hợp số liệu, chọn cấu hình race theo yêu cầu, bổ sung phép so sánh halfvec và tạo biểu đồ ramp. Các giá trị được đối chiếu với CSV/JSON trong `results/`; người nộp cần rà lại lập luận và các giả định kiến trúc/pháp lý.

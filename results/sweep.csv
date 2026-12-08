@@ -57,3 +57,5 @@ ts,engine,build,params,key,value,recall,p50_1c_ms,p99_1c_ms,conc,qps,p50_ms,p99_
 2026-12-08 14:39:22,faiss-ivfpq,"nlist=300,m=96,nbits=8","refine=1,nprobe=128",nprobe,128,0.6096,3.64,6.34,1,249.6,3.69,7.68,,0,10.3,,93.1
 2026-12-08 14:39:42,faiss-ivfpq,"nlist=300,m=96,nbits=8","refine=1,nprobe=256",nprobe,256,0.6096,7.05,10.47,1,68.5,7.39,203.1,,0,10.3,,93.1
 2026-12-08 14:40:12,faiss-ivfpq,"nlist=300,m=96,nbits=8","refine=1,nprobe=300",nprobe,300,0.6096,15.77,39.0,1,93.2,9.37,16.91,,1,10.3,,93.1
+2026-12-08 15:00:34,pg-halfvec,,ef_search=10,ef_search,10,0.8246,6.04,53.78,4,0.0,nan,nan,,4,185.6,721.3,118.9
+2026-12-08 15:10:56,pg-halfvec,,ef_search=40,ef_search,40,0.9541,4.06,11.43,1,0.0,nan,nan,,1,185.6,721.3,118.9
