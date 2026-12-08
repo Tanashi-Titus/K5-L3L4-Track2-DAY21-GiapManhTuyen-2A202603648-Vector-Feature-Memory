@@ -1,19 +1,4 @@
 {
-  "pg": {
-    "engine": "pg-halfvec",
-    "build": {},
-    "metrics": {
-      "load_s": 0.0,
-      "build_s": 283.2,
-      "plan_uses_index": true,
-      "table_mb": 380.8,
-      "index_mb": 185.6,
-      "live_rows": 95000,
-      "dead_rows": 0,
-      "mem_mb": 975.4
-    },
-    "ts": "2026-12-07 17:06:20"
-  },
   "qdrant": {
     "engine": "qd-int8",
     "build": {},
@@ -28,5 +13,20 @@
       "mem_mb": 571.9
     },
     "ts": "2026-12-07 17:36:46"
+  },
+  "pg": {
+    "engine": "pg-hnsw",
+    "build": {},
+    "metrics": {
+      "load_s": 0.0,
+      "build_s": 110.0,
+      "plan_uses_index": true,
+      "table_mb": 381.6,
+      "index_mb": 371.1,
+      "live_rows": 0,
+      "dead_rows": 0,
+      "mem_mb": 881.4
+    },
+    "ts": "2026-12-08 14:02:37"
   }
 }
